@@ -1,0 +1,11 @@
+{
+  "name": "MUSIC SUITE",
+  "short_name": "MUSIC SUITE",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d19",
+  "theme_color": "#101823",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}

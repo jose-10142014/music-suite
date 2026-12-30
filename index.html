@@ -1,0 +1,25 @@
+<!doctype html>
+<html data-suite-page="music" lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>MUSIC SUITE | Digital Audio Player</title><link rel="icon" href="./icon.svg"><link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./style.css?v=1.2"><link rel="stylesheet" href="./visual-fx.css"><script src="./vu-meter.js" defer></script><script src="./visual-fx.js" defer></script><script src="./sound-effects.js" defer></script><link rel="stylesheet" href="./dj-light.css?v=1.2"><script src="./beat-dj.js?v=1.2" defer></script><script src="./dj-light.js?v=1.2" defer></script><script src="./app.js?v=1.2" defer></script><link rel="stylesheet" href="./liquid-glass.css?v=73"><script src="./liquid-glass.js?v=72"></script></head>
+<body data-skin="neon"><main>
+<header class="mast"><div><span class="eyebrow">DIGITAL AUDIO PLAYER</span><h1>MUSIC <em>SUITE</em></h1><p>DIGITAL STEREO SYSTEM / LOCAL AUDIO</p></div><div class="head-controls"><label>SKIN <select id="skin"><option value="neon">NEON</option><option value="chrome">CHROME</option><option value="arcade">ARCADE</option></select></label></div></header>
+<section class="deck"><div class="dj-light-strip" aria-hidden="true"></div>
+ <div class="display">
+  <div class="display-top"><span class="eyebrow">STEREO / DIGITAL</span><span id="mode" class="state">STANDBY</span></div>
+  <div class="track-header"><img src="./icon.svg" width="76" height="76" alt=""><div><h2 id="title">NO TRACK SELECTED</h2><p id="artist">音楽ファイルを選択してください</p></div></div>
+  <div class="scope-tools"><span>SPECTRUM / VU</span><output id="bpmValue" aria-label="推定テンポ">BPM WAIT</output><button id="visualFxToggle">VIS FX</button><button id="displayMeter" aria-pressed="false">DISP</button></div>
+  <div id="meter" aria-label="実音連動スペクトラム" role="img"></div><div class="freq"><span>63</span><span>160</span><span>400</span><span>1k</span><span>2.5k</span><span>6.3k</span><span>16k Hz</span></div>
+  <div class="seek-row"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生位置"><span id="duration">0:00</span></div>
+  <p id="status" role="status">端末から音楽ファイルを追加してください。</p>
+ </div>
+ <div class="controls">
+  <div class="transport"><button id="prev" aria-label="前の曲" title="前の曲">⏮</button><button id="play" aria-label="再生">▶</button><button id="stop" aria-label="停止">■</button><button id="next" aria-label="次の曲">⏭</button></div>
+  <div class="dj-controls"><button id="autoDj" type="button" aria-pressed="false">Auto DJ OFF</button><label>LIGHT FX <select id="lightFX" aria-label="イルミネーション"><option value="off">OFF</option><option value="classic">Classic</option><option value="wave">Beat Wave</option><option value="rgb" selected>RGB Chase</option><option value="wave-rgb">Wave RGB</option></select></label><label>BPM <select id="djTempo" aria-label="BPM設定"><option value="auto">AUTO</option><option value="120">120</option><option value="150">150</option><option value="160">160</option></select></label><p id="djHint" class="dj-hint">AUTOは実音からBPMを推定します。</p></div><div class="modes"><button id="shuffle" aria-pressed="false">SHUFFLE</button><button id="repeat" aria-pressed="false">REPEAT OFF</button></div>
+  <button id="backgroundMode" aria-pressed="false">BG PLAY OFF</button><p id="playbackHint" class="playback-hint" role="status"></p><div class="sound"><label>VOLUME <output id="volumeValue">70%</output><input id="volume" min="0" max="100" type="range" value="70"></label><label>EQ <select id="eq"><option value="flat">Norm</option><option value="voice">Vocal</option><option value="bass">Bass</option><option value="hibass">Hi Bass</option><option value="live">Live</option><option value="club">Club</option><option value="loudness">Loudness</option><option value="vintage">Vintage</option></select></label><button id="eightD" aria-pressed="false">8D AUDIO OFF</button></div>
+ </div>
+</section>
+<section class="library"><div class="library-head"><div><span class="eyebrow">MUSIC LIBRARY</span><h2>プレイリスト <span id="count">0</span></h2></div><div class="source-actions"><button id="add">ファイルを追加</button><input type="file" id="file" accept="audio/*,.mp3,.flac,.m4a,.aac,.wav,.ogg,.opus,.aiff,.alac" multiple hidden><button id="folder">フォルダ追加</button><input id="folderInput" type="file" webkitdirectory multiple hidden></div></div>
+ <div class="library-tools"><input id="search" type="search" placeholder="曲名・アーティストで検索" aria-label="曲を検索"><button id="clear">端末内をクリア</button></div>
+ <div id="tracks" class="track-list" role="list"></div><p id="empty" class="empty">MP3 / FLAC / M4A / WAV などを追加できます。<br>ファイルはアップロードされません。対応形式は端末によって異なります。</p>
+ 
+</section><footer>LOCAL AUDIO · NO UPLOAD · MUSIC SUITE v1.2</footer>
+<audio id="audio" preload="metadata" playsinline></audio><audio id="backgroundAudio" preload="metadata" playsinline></audio></main></body></html>

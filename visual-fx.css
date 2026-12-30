@@ -1,0 +1,51 @@
+/* スペアナの背後だけに映像を重ね、12列とピークは従来どおり最前面で表示。 */
+#meter .spectrum-visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  border-radius: inherit;
+}
+#meter[data-visual-fx="off"] .spectrum-visual,
+.display[data-meter="vu"] #meter .spectrum-visual {
+  display: none;
+}
+.display:not([data-meter="vu"]) #meter[data-visual-fx]:not([data-visual-fx="off"]) {
+  background: radial-gradient(ellipse at center, #211955 0%, #080c22 50%, #040712 100%);
+}
+#meter[data-visual-fx]:not([data-visual-fx="off"]) .bar {
+  background: repeating-linear-gradient(to top,#6060b830 0 calc(100% / 18 - var(--segment-gap)),transparent calc(100% / 18 - var(--segment-gap)) calc(100% / 18));
+}
+#meter[data-visual-fx]:not([data-visual-fx="off"]) .bar i { opacity: .87; }
+#visualFxToggle {
+  font: inherit;
+  letter-spacing: .04em;
+  color: #c3dfff;
+  background: #10182a;
+  border: 1px solid #597daf;
+  border-radius: 4px;
+  padding: 2px 7px;
+  min-height: 25px;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#visualFxToggle[aria-pressed="true"] {
+  color: #ddc9ff;
+  border-color: #8b78f3;
+  box-shadow: inset 0 0 7px #7254dc55;
+}
+#visualFxToggle:focus-visible { outline: 2px solid #ace4ff; }
+.scale { align-items: center; }
+
+/* 新エフェクトでは光の輪郭がバーの背後でも読めるよう少し透明にする。 */
+#meter:is([data-visual-fx="shockwave"],[data-visual-fx="particles"],[data-visual-fx="wireframe"],[data-visual-fx="laser"],[data-visual-fx="grid"],[data-visual-fx="plasma"]) .bar i {
+  opacity: .70;
+}
+/* 映像の輪郭を点灯したバーにも重ねて、強い音のときも映像が消えないようにする。 */
+#meter:is([data-visual-fx="shockwave"],[data-visual-fx="particles"],[data-visual-fx="wireframe"],[data-visual-fx="laser"],[data-visual-fx="grid"],[data-visual-fx="plasma"]) .spectrum-visual {
+  z-index: 1;
+  mix-blend-mode: screen;
+}
+#meter .bar b { z-index: 2; }

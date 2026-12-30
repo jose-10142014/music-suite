@@ -1,0 +1,201 @@
+/* PRIVATE SUITE • Liquid Glass — visual only, with a shared classic-mode opt-out.
+   Existing service-specific view layouts, playback, EPG grid, focus and alternate skins remain intact. */
+:root{--lg-fg:#f7faff;--lg-sub:#c1d2e6;--lg-glow:#b5e7ff;--lg-action:#b7e8ff;--lg-dark:#102a46;--lg-border:#d8edff56;--lg-edge:#d8f1ff9a;--lg-surface:linear-gradient(148deg,rgba(239,249,255,.19),rgba(134,180,244,.055) 49%,rgba(13,29,58,.38));--lg-button:linear-gradient(155deg,#f2f8ff2b,#a1c9ff10 47%,#283b5a71);--lg-lens:linear-gradient(155deg,#e8f9ff60,#7fd1ff28 45%,#506bcd35);--lg-shadow:inset 0 1px 1px #ffffff55,inset 0 -1px 1px #00000025,0 12px 38px #03061955;--lg-field:#07162e88;--lg-wall:radial-gradient(ellipse at 8% 0%,#436aaf 0%,#274c7d 18%,transparent 56%),radial-gradient(ellipse at 92% 11%,#6d4e9a 0%,transparent 49%),radial-gradient(ellipse at 79% 93%,#236d82 0%,transparent 53%),radial-gradient(ellipse at 5% 80%,#253d7c 0%,transparent 52%),#08152e}
+:root[data-suite-glass=on]{color-scheme:dark;scrollbar-color:#b5dcff66 #0a1830}
+:root[data-suite-glass=on] .glass-toggle{background:var(--lg-button)!important;color:var(--lg-fg)!important;border:1px solid var(--lg-edge)!important;border-radius:999px!important;box-shadow:inset 0 1px 1px #ffffff50,0 3px 9px #090e233c!important}
+.glass-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:6px 11px;font:650 .8rem/1.3 system-ui,sans-serif;letter-spacing:.015em;white-space:nowrap;cursor:pointer;flex:0 0 auto;color:inherit;border:1px solid #8795a0;background:#25303e;border-radius:999px;touch-action:manipulation}
+.glass-toggle::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(145deg,#fff9,#719dff 48%,#163770);border:1px solid #d5e9ffab;box-shadow:inset 1px 1px 1px #fff8}
+.glass-toggle[aria-pressed=false]::before{background:#7c8795;box-shadow:none}
+.glass-toggle:focus-visible{outline:3px solid #c7ebff;outline-offset:3px}
+:root[data-suite-glass=on][data-suite-page]:not([data-suite-page=home]){background:#08152e}
+:root[data-suite-glass=on][data-suite-page]:not([data-suite-page=home]) body{background:var(--lg-wall);color:var(--lg-fg);background-attachment:fixed;min-height:100vh}
+/* Keep HOTEL VOD and SUSHI TABLET as separate intact themes. */
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] body{background:var(--lg-wall);color:var(--lg-fg);background-attachment:fixed}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury],
+:root[data-suite-glass=on][data-suite-page=tv],
+:root[data-suite-glass=on][data-suite-page=legacy]{
+ --bg:#08152e;--panel:#142d4b;--border:var(--lg-border);--ink:var(--lg-fg);--sub:var(--lg-sub);--accent:var(--lg-action);--accent-ink:#112744;--suite-ink:var(--lg-fg);--suite-dim:var(--lg-sub);--suite-accent:var(--lg-action);--suite-panel:#142d4b;--suite-line:var(--lg-border);--suite-active:#37567d;
+ --ps-accent:var(--lg-action);--ps-accent-rgb:183,232,255;--ps-active:#37567d;--ps-bg:#08152e;--ps-bg-rgb:8,21,46;--ps-border:var(--lg-border);--ps-border-rgb:165,199,231;--ps-button:#1c395b;--ps-button-rgb:28,57,91;--ps-ink:var(--lg-fg);--ps-panel:#142d4b;--ps-panel-rgb:20,45,75;--ps-sub:var(--lg-sub);--ps-sub-rgb:193,210,230
+}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] :is(.hero,.weather-panel,#helpDialog),
+:root[data-suite-glass=on][data-suite-page=tv] :is(.suite-feature,.rail,.board),
+:root[data-suite-glass=on][data-suite-page=legacy] :is(.suite-feature,.rail,#playerPanel),
+:root[data-suite-glass=on][data-suite-page=guide] :is(.guide-feature,.controls,.schedule),
+:root[data-suite-glass=on]:is([data-suite-page=recorder],[data-suite-page=lan]) .panel,
+:root[data-suite-glass=on][data-suite-page=music] .library,
+:root[data-suite-glass=on][data-suite-page=radio] :is(.tuner,.station-tools,.suite-footer){
+ background:var(--lg-surface);border:1px solid var(--lg-border);border-top-color:var(--lg-edge);border-radius:24px;box-shadow:var(--lg-shadow);-webkit-backdrop-filter:blur(16px) saturate(145%);backdrop-filter:blur(16px) saturate(145%)
+}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] header,
+:root[data-suite-glass=on][data-suite-page=tv] .mast,
+:root[data-suite-glass=on][data-suite-page=legacy] header,
+:root[data-suite-glass=on][data-suite-page=guide] header,
+:root[data-suite-glass=on]:is([data-suite-page=recorder],[data-suite-page=lan]) header,
+:root[data-suite-glass=on]:is([data-suite-page=radio],[data-suite-page=music]) .mast{
+ background:linear-gradient(130deg,#eff8ff22,#94b9f111 67%,#acdeff16);border:1px solid var(--lg-border);border-top-color:var(--lg-edge);border-radius:22px;box-shadow:var(--lg-shadow);-webkit-backdrop-filter:blur(20px) saturate(155%);backdrop-filter:blur(20px) saturate(155%);padding:14px clamp(.8rem,2vw,1.5rem);margin-top:12px;gap:10px
+}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] header{max-width:1212px}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] .brand{color:var(--lg-fg);letter-spacing:-.055em;font-weight:850;text-shadow:0 1px 15px #a7d5ff6e}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] .hero{border-radius:29px;min-height:clamp(12rem,27vw,19rem)}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] .hero-art{background:radial-gradient(ellipse,#8ebeff42,transparent 75%);border-left:1px solid #e1f0ff24}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] .hero-logo-slot{background:#f2f8ffef;border-radius:18px;box-shadow:0 8px 22px #05112858,inset 0 1px 2px white}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] #serviceName{font-size:clamp(1.8rem,4.7vw,3rem);letter-spacing:-.055em}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] #appRail .app-card,
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=legacy]) .suite-card{
+ background:var(--lg-button);border:1px solid var(--lg-border);border-top-color:var(--lg-edge);border-radius:21px;box-shadow:inset 0 1px 1px #ffffff3d,0 8px 16px #0003;color:var(--lg-fg)
+}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] #appRail .app-card:is(.active,:hover,:focus-visible),
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=legacy]) .suite-card:is(:hover,:focus-visible,.is-inspected),
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=legacy]) .suite-tile.active .suite-card{
+ background:var(--lg-lens);border-color:#d7f2ff;box-shadow:inset 0 1px 2px #ffffffe3,0 0 0 2px #b0deff52,0 5px 19px #9bd5ff38
+}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] #appRail .app-card .icon.has-service-art,
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=legacy]) .suite-art{
+ background:#eef6ffe9;border-radius:13px;border:1px solid #ffffffb0;box-shadow:inset 0 1px 2px #fff,0 4px 9px #020d2338
+}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] .local-badge{color:#e1f5ff;border:1px solid #d4edff66;background:#081d3755;border-radius:99px;font:600 .72rem/1.3 system-ui,sans-serif;padding:.18rem .5rem}
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=legacy]) .suite-feature-art{background:radial-gradient(ellipse at 65% 40%,#bfdcff33,transparent 80%)}
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=legacy]) .suite-feature-art::after{background:linear-gradient(90deg,#1126423d,transparent 35%)}
+:root[data-suite-glass=on][data-suite-page=tv] .rail{padding:clamp(8px,2vw,16px)}
+:root[data-suite-glass=on][data-suite-page=tv] .board{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=legacy]) .suite-star{border-radius:999px;background:#0c2a4ac4;color:#eff6ff;border-color:#b0d2f064}
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=legacy]) .suite-star[aria-pressed=true]{color:#ffe19b;background:#3e354c}
+:root[data-suite-glass=on][data-suite-page=guide]{--gold:var(--lg-action);--ink:var(--lg-fg);--dim:var(--lg-sub);--line:var(--lg-border);--panel:#193653}
+:root[data-suite-glass=on][data-suite-page=guide] .controls{border-radius:21px;padding:9px}
+:root[data-suite-glass=on][data-suite-page=guide] .schedule{padding:12px}
+:root[data-suite-glass=on][data-suite-page=guide] #gridScroll{border-radius:15px;border-color:var(--lg-border);background:#0d2038;box-shadow:inset 0 1px 3px #0009}
+:root[data-suite-glass=on][data-suite-page=guide] #featureArt{background:radial-gradient(ellipse,#94c7f044,transparent 75%)}
+:root[data-suite-glass=on][data-suite-page=guide] .guide-column .station-id{background:#294969;color:#f7fbff;border-color:#7194b25e}
+:root[data-suite-glass=on][data-suite-page=guide] :is(.axis-column,.time-axis,.time-head){background:#1c3551;color:var(--lg-fg)}
+/* Preserve genre colors and EPG geometry; no filter on programme cells. */
+:root[data-suite-glass=on][data-suite-page=guide] .guide-column .programme{border-color:#0b1930;border-radius:3px;color:#fff;box-shadow:inset 0 1px 0 #ffffff22}
+:root[data-suite-glass=on][data-suite-page=guide] .guide-column .programme.active{box-shadow:inset 0 0 0 3px #c8eeff;border-color:#d9f3ff}
+:root[data-suite-glass=on]:is([data-suite-page=recorder],[data-suite-page=lan]){--lime:var(--lg-action);--muted:var(--lg-sub)}
+:root[data-suite-glass=on]:is([data-suite-page=recorder],[data-suite-page=lan]) .connections div{background:var(--lg-field);border:1px solid var(--lg-border);border-radius:16px}
+:root[data-suite-glass=on]:is([data-suite-page=recorder],[data-suite-page=lan]) .row{border-color:var(--lg-border)}
+/* Radio default deck is glass. Dedicated arcade, truck, and landscape car skins keep their original casing. */
+:root[data-suite-glass=on][data-suite-page=radio]:not([data-arcade-skin]):not([data-decotora-skin]){
+ --panel-surface:var(--lg-surface);--panel-control:var(--lg-button);--panel-inset:var(--lg-field);--panel-edge:var(--lg-border);--panel-muted:var(--lg-sub);--panel-text:var(--lg-fg);--panel-blue:var(--lg-glow);--panel-focus:var(--lg-glow)
+}
+:root[data-suite-glass=on][data-suite-page=radio]:not([data-arcade-skin]):not([data-decotora-skin]) .deck,
+:root[data-suite-glass=on][data-suite-page=music] body[data-skin=neon] .deck{
+ background:var(--lg-surface);border:1px solid var(--lg-border);border-top-color:var(--lg-edge);border-radius:29px;box-shadow:var(--lg-shadow);-webkit-backdrop-filter:blur(19px) saturate(150%);backdrop-filter:blur(19px) saturate(150%)
+}
+:root[data-suite-glass=on][data-suite-page=radio]:not([data-arcade-skin]):not([data-decotora-skin]) .display,
+:root[data-suite-glass=on][data-suite-page=music] body[data-skin=neon] .display{
+ background:radial-gradient(ellipse at 50% 10%,#19375eae,#08162de6 70%);border:1px solid #b8e2ff67;border-radius:20px;box-shadow:inset 0 1px 2px #ffffff36,inset 0 -8px 22px #02081c8a
+}
+:root[data-suite-glass=on][data-suite-page=music] body[data-skin=neon]{--bg:#08152e;--glow:#b7e8ff;--secondary:#bcadff;--ink:var(--lg-fg);--muted:var(--lg-sub);--panel:#162c4e;--line:var(--lg-border)}
+:root[data-suite-glass=on][data-suite-page=music] body[data-skin=neon] .track.active{background:var(--lg-lens);border-color:#d7f2ff}
+:root[data-suite-glass=on][data-suite-page=radio] .skin-tools,
+:root[data-suite-glass=on][data-suite-page=music] .head-controls{flex-wrap:wrap}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] :is(.top-right button,dialog button),
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=legacy]) :is(button:not(.suite-card):not(.suite-star),.guide-entry,.back,.railFoot a,.suite-guide-link,.temporary-viewing a),
+:root[data-suite-glass=on][data-suite-page=guide] :is(button:not(.programme):not(.station-id),.guide-home),
+:root[data-suite-glass=on]:is([data-suite-page=recorder],[data-suite-page=lan]) :is(button,.button,#connection,.network-label),
+:root[data-suite-glass=on][data-suite-page=music] body[data-skin=neon] :is(button,.button,select,a#home),
+:root[data-suite-glass=on][data-suite-page=radio]:not([data-arcade-skin]):not([data-decotora-skin]) :is(.transport button,.presets button,.tuner button,.skin-tools button,.suite-home,.station-tools button){
+ background:var(--lg-button);color:var(--lg-fg);border:1px solid var(--lg-border);border-top-color:#ffffff71;border-radius:999px;box-shadow:inset 0 1px 1px #ffffff35,0 3px 9px #080f2440
+}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] .suite-open,
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=legacy]) :is(.tabs button[aria-pressed=true],.filters button[aria-pressed=true],#featureOpen,#featurePreview),
+:root[data-suite-glass=on][data-suite-page=guide] :is(button[aria-pressed=true]:not(.glass-toggle):not(.programme):not(.station-id),.record-button),
+:root[data-suite-glass=on]:is([data-suite-page=recorder],[data-suite-page=lan]) :is(.management-open,#submit),
+:root[data-suite-glass=on][data-suite-page=music] body[data-skin=neon] :is(#play,#add,button[aria-pressed=true]:not(.glass-toggle)){
+ background:linear-gradient(150deg,#e3f5ff,#92cdff 48%,#a6b8ff);color:#112743;border:1px solid #edfaff;border-radius:999px;font-weight:750;box-shadow:inset 0 1px 1px white,0 5px 14px #91cfff42
+}
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=legacy],[data-suite-page=recorder],[data-suite-page=lan],[data-suite-page=music]) :is(input:not([type=range]):not([type=checkbox]):not([type=file]):not([type=hidden]),select){background:var(--lg-field);color:var(--lg-fg);border:1px solid var(--lg-border);border-radius:14px;box-shadow:inset 0 1px 3px #0003}
+:root[data-suite-glass=on] :focus-visible{outline:3px solid #c4e8ff;outline-offset:3px}
+:root[data-suite-glass=on] input[type=range]{accent-color:var(--lg-action)}
+:root[data-suite-glass=on] dialog{background:#172d4aeb;color:var(--lg-fg);border:1px solid var(--lg-edge);border-radius:24px;box-shadow:0 25px 70px #0008}
+:root[data-suite-glass=on] dialog::backdrop{background:#061229a0;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+@media(max-width:650px){
+ :root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] header{margin:.55rem .8rem 0;min-height:0;padding:.65rem .8rem;border-radius:19px}
+ :root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] .weather-panel{border-radius:18px}
+ :root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] .hero{min-height:0;border-radius:23px}
+ :root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] #serviceName{font-size:clamp(1.65rem,6vw,2.25rem)}
+ :root[data-suite-glass=on][data-suite-page=tv] .suite-feature{border-radius:21px}
+ :root[data-suite-glass=on][data-suite-page=radio] .mast{align-items:flex-start;flex-wrap:wrap}
+ :root[data-suite-glass=on][data-suite-page=radio] .skin-tools{max-width:100%}
+ :root[data-suite-glass=on][data-suite-page=guide] .schedule{padding:8px}
+}
+/* Existing landscape receiver casing is intentionally untouched. */
+@media(orientation:landscape) and (min-width:520px) and (max-height:580px){
+ :root[data-suite-glass=on][data-suite-page=radio][data-deck-skin]:not([data-arcade-skin]):not([data-decotora-skin]) .deck{background:linear-gradient(145deg,#2b3a4a,#090d17 60%,#2b3541);border-radius:12px;backdrop-filter:none;-webkit-backdrop-filter:none}
+ :root[data-suite-glass=on][data-suite-page=radio] .mast{padding:5px 10px;margin-top:3px;border-radius:11px}
+}
+@media(prefers-reduced-transparency:reduce){
+ :root[data-suite-glass=on]{--lg-surface:linear-gradient(145deg,#304966,#132845);--lg-button:linear-gradient(#395372,#233b5b);--lg-field:#132843;--lg-wall:#132843}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ :root[data-suite-glass=on]{--lg-surface:linear-gradient(145deg,#35506e,#132845);--lg-button:linear-gradient(#405a77,#233b5b)}
+}
+/* Keep the appearance switch in the existing toolbar and preserve distinct selected states. */
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] header .top-right{margin-left:auto;flex-wrap:wrap}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] header .display-controls{width:auto;flex:1 1 auto;margin:0;justify-content:flex-end}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] header :is(#themeBtn,.display-controls button){background:var(--lg-button);color:var(--lg-fg);border:1px solid var(--lg-border);border-top-color:var(--lg-edge);border-radius:999px;box-shadow:inset 0 1px 1px #ffffff35;letter-spacing:0;font:650 .88rem/1.35 system-ui,sans-serif}
+:root[data-suite-glass=on][data-suite-page=music] body[data-skin=neon] :is(button#play,button#add,button#shuffle[aria-pressed=true],button#repeat[aria-pressed=true],button#eightD[aria-pressed=true],button#displayMeter[aria-pressed=true]){
+ background:linear-gradient(150deg,#e3f5ff,#92cdff 48%,#a6b8ff);color:#112743;border:1px solid #edfaff;border-radius:999px;font-weight:750;box-shadow:inset 0 1px 1px white,0 5px 14px #91cfff42
+}
+:root[data-suite-glass=on][data-suite-page=music] input#search::placeholder{color:#b7cee5}
+:root[data-suite-glass=on][data-suite-page=guide] button:disabled{opacity:.45}
+@media(max-width:650px){
+ :root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] header .top-right{margin-left:0;width:100%}
+ :root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] header .display-controls{width:100%;justify-content:flex-start}
+}
+
+/* v73 — Apple-native typography. Use the platform's system font API rather than
+   redistributing SF Pro or Hiragino. On other platforms the system/fallback faces
+   continue to render text locally. No remote font requests. Keep original skins,
+   artwork and technical meter markings intact. */
+:root[data-suite-glass=on]{
+ --lg-font:-apple-system,BlinkMacSystemFont,system-ui,"Hiragino Sans","Segoe UI","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+ --lg-weight-regular:400;
+ --lg-weight-medium:500;
+ --lg-weight-semibold:600;
+ --lg-weight-title:650;
+}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] body,
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=guide],[data-suite-page=recorder],[data-suite-page=lan],[data-suite-page=legacy]) body,
+:root[data-suite-glass=on][data-suite-page=music] body[data-skin=neon],
+:root[data-suite-glass=on][data-suite-page=radio]:not([data-arcade-skin]):not([data-decotora-skin]) body{
+ font-family:var(--lg-font);
+ font-optical-sizing:auto;
+ font-weight:var(--lg-weight-regular);
+}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] :is(.brand,.brand-sub,.eyebrow,#serviceName,#serviceDesc,.suite-launch-heading,.suite-launch-heading h2,.suite-launch-heading p,.logo,.small-label,.local-badge,.hint,.weather-panel,.weather-panel *:not(svg):not(path),#clock,.top-right button,.display-controls button,.suite-open,dialog),
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=guide],[data-suite-page=recorder],[data-suite-page=lan],[data-suite-page=legacy]) :is(h1,h2,h3,p,button,input,select,textarea,label,summary,a,small,span,.brandname,.brandname small,.suite-feature-kicker,.suite-shelf-title,.suite-shelf-title small,.suite-card,.channel-text,.channel-text small,.guide-home,.guide-column .station-id,.guide-column .programme strong,.guide-column .programme time,.time-head,.time-tick,.row,.badge,#connection),
+:root[data-suite-glass=on][data-suite-page=music] body[data-skin=neon] :is(.track-header,.track-header h2,.track-header p,.eyebrow,.head-controls,button,input,select,label,small,output,.library h2,.track,.track .name,.track .source,.footnote,.seek-row,footer),
+:root[data-suite-glass=on][data-suite-page=radio]:not([data-arcade-skin]):not([data-decotora-skin]) :is(.mast .label,.tag,.skin-tools button,.suite-home,.display h2,.display p,.station-heading,.song-ticker,.tuner h2,.tuner .label,.tuner button,.tuner input,.tuner select,.station-tools,.station-tools button,.station-tools a,.suite-footer,.suite-footer button,.suite-footer select,.quick-tune button,.quick-tune select,.control button,.control label,.control input,.control select){
+ font-family:var(--lg-font);
+ font-optical-sizing:auto;
+}
+/* The native system family handles Latin and Japanese fallback on each device. */
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] :is(.brand,#serviceName,.suite-launch-heading h2,.logo),
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=guide],[data-suite-page=recorder],[data-suite-page=lan],[data-suite-page=legacy]) :is(h1,h2,h3,.brandname,.suite-shelf-title,.suite-card .channel-text>span),
+:root[data-suite-glass=on][data-suite-page=music] body[data-skin=neon] :is(.track-header h2,.library h2),
+:root[data-suite-glass=on][data-suite-page=radio]:not([data-arcade-skin]):not([data-decotora-skin]) :is(.display h2,.tuner h2){
+ font-weight:var(--lg-weight-title);
+ letter-spacing:-.022em;
+ line-height:1.3
+}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] :is(.brand-sub,.eyebrow,.local-badge,.small-label,.hint),
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=guide],[data-suite-page=recorder],[data-suite-page=lan],[data-suite-page=legacy]) :is(.brandname small,.suite-feature-kicker,.suite-shelf-title small,header small,footer),
+:root[data-suite-glass=on][data-suite-page=music] body[data-skin=neon] :is(.eyebrow,.state,.scope-tools,.footnote,footer){
+ letter-spacing:.025em;
+ line-height:1.5
+}
+:root[data-suite-glass=on][data-suite-page=home][data-launcher-theme=luxury] :is(.top-right button,.display-controls button,.suite-open),
+:root[data-suite-glass=on]:is([data-suite-page=tv],[data-suite-page=guide],[data-suite-page=recorder],[data-suite-page=lan],[data-suite-page=legacy]) :is(button:not(.programme),.button,.guide-home,.guide-entry,.record-button,.back,.suite-guide-link),
+:root[data-suite-glass=on][data-suite-page=music] body[data-skin=neon] :is(button,.button,select),
+:root[data-suite-glass=on][data-suite-page=radio]:not([data-arcade-skin]):not([data-decotora-skin]) :is(.tuner button,.station-tools button,.skin-tools button,.control button){
+ font-weight:var(--lg-weight-semibold);
+ letter-spacing:0;
+}
+/* Keep comparative numbers aligned and the EPG genre labels legible. */
+:root[data-suite-glass=on] :is(#clock,#currentTime,#duration,#volumeValue,.time-tick,.guide-column .programme time,.weather-temp,.weather-details){
+ font-variant-numeric:tabular-nums;
+}
+:root[data-suite-glass=on][data-suite-page=guide] .guide-column .programme strong{font-weight:600;letter-spacing:0;line-height:1.24}
+:root[data-suite-glass=on][data-suite-page=guide] .guide-column .programme time{font-weight:500;letter-spacing:0}
+:root[data-suite-glass=on] .glass-toggle{font-family:var(--lg-font);font-weight:600;letter-spacing:0}

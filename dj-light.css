@@ -1,0 +1,25 @@
+/* MUSIC SUITE v1.2 : actual audio analysis drives a small cabinet strip and rim. */
+.deck{position:relative;isolation:isolate}
+.dj-light-strip{position:absolute;top:0;left:14px;right:14px;height:4px;border-radius:8px;pointer-events:none;background:#617ba2;opacity:.35;z-index:3}
+.deck[data-light-fx=off] .dj-light-strip{opacity:0}
+.deck[data-bass-pulse=true] .dj-light-strip{background:#8dd1ff;box-shadow:0 0 10px #6aa8fa;opacity:.8;transition:opacity .15s,background .15s}
+.deck[data-dj-tempo] .dj-light-strip{background:#72b4ff;box-shadow:0 0 12px #5d7bff;animation:music-dj-pulse var(--dj-period) ease-in-out infinite}
+.deck[data-dj-tempo]::after{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid #758bff;box-shadow:0 0 12px #7099ff44;pointer-events:none;z-index:3;animation:music-dj-rim var(--dj-period) ease-in-out infinite}
+.deck[data-dj-tempo][data-light-fx=rgb] .dj-light-strip,.deck[data-dj-tempo][data-light-fx=rgb]::after{animation:music-dj-pulse var(--dj-period) ease-in-out infinite,music-dj-colors var(--dj-cycle) steps(1,end) infinite}
+.deck[data-dj-tempo]:is([data-light-fx=wave],[data-light-fx=wave-rgb]) .dj-light-strip{background:linear-gradient(90deg,transparent 20%,#6d8eff 40%,#b4dcff 50%,#6d8eff 60%,transparent 80%);background-size:230% 100%;animation:music-dj-wave var(--dj-period) linear infinite}
+.deck[data-dj-tempo][data-light-fx=wave-rgb] .dj-light-strip{animation:music-dj-wave var(--dj-period) linear infinite,music-dj-colors var(--dj-cycle) steps(1,end) infinite}
+.deck[data-dj-tempo][data-light-fx=wave-rgb]::after{animation:music-dj-rim var(--dj-period) ease-in-out infinite,music-dj-colors var(--dj-cycle) steps(1,end) infinite}
+.deck[data-dj-tempo][data-dj-division="2"] .dj-light-strip,.deck[data-dj-tempo][data-dj-division="3"] .dj-light-strip{--dj-min:.48}
+@keyframes music-dj-pulse{0%,100%{opacity:var(--dj-min,.24)}50%{opacity:.87}}
+@keyframes music-dj-rim{0%,100%{opacity:.24}50%{opacity:.45}}
+@keyframes music-dj-wave{0%{background-position:100% 50%;opacity:.7}100%{background-position:0% 50%;opacity:.7}}
+@keyframes music-dj-colors{0%{filter:hue-rotate(0deg)}25%{filter:hue-rotate(45deg)}50%{filter:hue-rotate(95deg)}75%{filter:hue-rotate(-45deg)}100%{filter:hue-rotate(0deg)}}
+#bpmValue{font-variant-numeric:tabular-nums;color:var(--glow);font-weight:700;white-space:nowrap;font-size:13px}
+#bpmValue[data-hold=true]{opacity:.7;text-decoration:underline dotted}
+.dj-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;align-items:center}
+.dj-controls #autoDj{grid-column:1/-1}
+.dj-controls label{font-size:12px;color:var(--muted);display:grid;gap:2px;min-width:0}
+.dj-controls select{font-size:14px;width:100%;min-width:0;padding:7px}
+.dj-hint{grid-column:1/-1;margin:0;font-size:12px;color:var(--muted)}
+@media(max-width:680px){.dj-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.dj-controls select{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.deck .dj-light-strip,.deck[data-dj-tempo]::after{animation:none!important;opacity:0!important;transition:none!important}}
